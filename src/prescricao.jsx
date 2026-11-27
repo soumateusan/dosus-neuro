@@ -5,9 +5,31 @@ import { Cartao, TextoPronto, Imprimir, Faltando, fmt } from "./comum.jsx";
 
 const plural = (un, n) => (n === 1 ? un : un === "cápsula" ? "cápsulas" : un === "comprimido" ? "comprimidos" : un === "adesivo" ? "adesivos" : "frascos");
 
+/* número por extenso (0–9999), exigido na receita de controle especial; fem = "cápsula" */
+const UN = ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
+const DEZ = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"];
+const CEM = ["", "cento", "duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos", "setecentos", "oitocentos", "novecentos"];
+export function extenso(n, fem = false) {
+  const g = (s) => (fem ? s.replace(/^um$/, "uma").replace(/^dois$/, "duas").replace(/entos$/, "entas") : s);
+  const ate999 = (x) => {
+    if (x === 100) return "cem";
+    const c = Math.floor(x / 100), r = x % 100, p = [];
+    if (c) p.push(g(CEM[c]));
+    if (r) p.push(r < 20 ? g(UN[r]) : [DEZ[Math.floor(r / 10)], r % 10 ? g(UN[r % 10]) : ""].filter(Boolean).join(" e "));
+    return p.join(" e ");
+  };
+  n = Math.round(Number(n) || 0);
+  if (n === 0) return "zero";
+  if (n >= 10000) return String(n);
+  const m = Math.floor(n / 1000), r = n % 1000;
+  const mil = m ? (m === 1 ? "mil" : `${ate999(m)} mil`) : "";
+  if (!r) return mil;
+  return mil ? `${mil}${r < 100 || r % 100 === 0 ? " e " : " "}${ate999(r)}` : ate999(r);
+}
+
 /* texto para colar na prescrição eletrônica */
 export function textoReceita(pac, d, der, med, apresentacoes) {
-  const qtdTexto = (ap, n) => `${n} ${plural(apresentacoes[ap].un, n)}`;
+  const qtdTexto = (ap, n) => `${n} (${extenso(n, apresentacoes[ap].un === "cápsula")}) ${plural(apresentacoes[ap].un, n)}`;
   const linhas = [];
   linhas.push(`Paciente: ${pac.nome || "_______________"}`);
   if (pac.cpf || pac.cns) linhas.push([pac.cpf && `CPF: ${pac.cpf}`, pac.cns && `CNS: ${pac.cns}`].filter(Boolean).join(" · "));
@@ -20,7 +42,9 @@ export function textoReceita(pac, d, der, med, apresentacoes) {
     const meses = it.meses.filter((q) => q > 0).length;
     const total = it.meses.reduce((a, b) => a + (Number(b) || 0), 0);
     const q1 = it.meses.find((q) => q > 0) || 0;
-    const qtd = meses > 1 && it.meses.filter((q) => q > 0).every((q) => q === q1)
+    /* entorpecentes (Notificação A): a receita cobre no máximo 30 dias */
+    const qtd = ap.receita30 ? `${qtdTexto(it.ap, q1)} (para 30 dias)`
+      : meses > 1 && it.meses.filter((q) => q > 0).every((q) => q === q1)
       ? `${qtdTexto(it.ap, q1)} por mês (${meses} meses)`
       : `${qtdTexto(it.ap, total)}`;
     linhas.push(`${n + 1}. ${ap.nome} ——— ${qtd}`);

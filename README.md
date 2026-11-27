@@ -51,6 +51,17 @@ aterosclerótica ou hipercolesterolemia familiar com o Quadro 1 pontuado); crit�
 com TG ≤ 500, estatina + fibrato); exames de abertura com creatinina para fibratos e Beta-HCG e termo próprio para
 mulher com potencial gestacional; termo, relatório e Imprimir tudo.
 
+## Dor crônica
+
+Segue o PCDT (Portaria Conjunta SAES/SAPS/SECTICS nº 1/2024) e as orientações da SESAB/BA: CIDs R52.1 e R52.2;
+gabapentina, codeína, morfina e metadona com esquemas prontos; formulário de acesso (duração, tipo de dor, escalas,
+intolerância, escada analgésica e terapias prévias por tipo de dor); escalas clicáveis com o diagrama corporal,
+descritores verbais/EVA, LANSS e DN4 pontuados e impressos no modelo da SESAB; alerta das associações não permitidas
+(morfina + metadona, codeína + morfina, codeína + metadona); receita de opioide limitada a 30 dias; termo, relatório,
+pedido dos exames de monitoramento anual e Imprimir tudo.
+
+**Receita:** a quantidade sai em algarismos e por extenso (exigência da Portaria 344/1998 para controle especial).
+
 **Login com Google:** cada conta tem o próprio perfil e os próprios pacientes, guardados no Firestore em
 `users/{uid}/…` (as regras em `firestore.rules` impedem uma conta de ver a outra). O app guarda uma cópia no
 aparelho para funcionar offline e sincroniza quando a conexão volta; ao **sair**, essa cópia é apagada.
