@@ -42,6 +42,15 @@ rasagilina, entacapona, amantadina, clozapina e rivastigmina com esquemas pronto
 antecedentes, contraindicações da rasagilina e levodopa para a entacapona); MEEM e CDR quando há rivastigmina;
 exames por medicamento (TGO/TGP, ureia/creatinina, hemograma); termo, relatório e Imprimir tudo.
 
+## Dislipidemia
+
+Segue o PCDT (Portaria Conjunta SCTIE/SAES/MS nº 8/2019) e as orientações da SESAB/BA: CIDs E78.0–E78.8;
+atorvastatina (10–80 mg), bezafibrato e fenofibrato com esquemas prontos; perfil lipídico com LDL por Friedewald;
+formulário de 2026 (hipercolesterolemia/hipertrigliceridemia + diabetes com fatores, Framingham, doença
+aterosclerótica ou hipercolesterolemia familiar com o Quadro 1 pontuado); critérios de exclusão; alertas (fibrato
+com TG ≤ 500, estatina + fibrato); exames de abertura com creatinina para fibratos e Beta-HCG e termo próprio para
+mulher com potencial gestacional; termo, relatório e Imprimir tudo.
+
 **Login com Google:** cada conta tem o próprio perfil e os próprios pacientes, guardados no Firestore em
 `users/{uid}/…` (as regras em `firestore.rules` impedem uma conta de ver a outra). O app guarda uma cópia no
 aparelho para funcionar offline e sincroniza quando a conexão volta; ao **sair**, essa cópia é apagada.

@@ -12,7 +12,7 @@ export function LinhaExame({ ex, reg, set, destaque }) {
           <div className="flex flex-wrap items-baseline justify-between gap-x-2">
             <span className="text-sm font-semibold text-slate-700">{ex.nome}</span>
             <span className={"text-[11px] " + (sit.ok ? "text-teal-700" : r.feito ? "text-amber-700" : "text-slate-400")}>
-              {ex.val ? `validade ${ex.val} meses · ` : ""}{sit.txt}
+              {ex.val ? `validade ${ex.val} ${ex.val === 1 ? "mês" : "meses"} · ` : ""}{sit.txt}
             </span>
           </div>
           {ex.nota && <div className="text-[11px] text-slate-400">{ex.nota}</div>}
