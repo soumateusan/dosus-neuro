@@ -1,7 +1,7 @@
 /* Tela do LME: genérica — cada patologia passa dadosLME() e a anamnese automática */
 import { useState } from "react";
 import { FileDown, ExternalLink, RefreshCw, Loader2 } from "lucide-react";
-import { Txt, Escolha, Cartao, Aviso, Faltando } from "./comum.jsx";
+import { Txt, Escolha, Cartao, Aviso, Faltando, ErroPDF, textoErroPDF } from "./comum.jsx";
 import { abrirPDF, LME_URL } from "./lme-util.js";
 
 export function LME({ pac, d, up, der, med, irPerfil, dadosLME, anamneseAuto }) {
@@ -18,7 +18,7 @@ export function LME({ pac, d, up, der, med, irPerfil, dadosLME, anamneseAuto }) 
       abrirPDF(bytes, `LME - ${pac.nome || "paciente"}.pdf`, baixar);
       up("lme.geradoEm", new Date().toISOString());
     } catch (e) {
-      setErro(String(e.message || e));
+      setErro(textoErroPDF(e));
     }
     setGerando(false);
   };
@@ -75,7 +75,7 @@ export function LME({ pac, d, up, der, med, irPerfil, dadosLME, anamneseAuto }) 
         </div>
       </Cartao>
 
-      {erro && <Aviso tom="rose">{erro}</Aviso>}
+      <ErroPDF erro={erro} />
       <div className="grid sm:grid-cols-2 gap-2">
         <button onClick={() => gerar(false)} disabled={gerando}
           className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 disabled:opacity-50">

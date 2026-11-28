@@ -2,7 +2,7 @@
    Genérico — cada patologia passa o catálogo de exames, o motivo e a justificativa. */
 import { useState } from "react";
 import { Plus, Trash2, Printer, Loader2, FileDown, ExternalLink } from "lucide-react";
-import { Cartao, Aviso, TextoPronto, fmt } from "./comum.jsx";
+import { Cartao, Aviso, TextoPronto, fmt, ErroPDF, textoErroPDF } from "./comum.jsx";
 import { abrirPDF } from "./lme-util.js";
 import { fmtSigtap } from "./alzheimer/dados.js";
 
@@ -142,7 +142,7 @@ export function SolicitarExames({ pac, med, solic, setSolic, catalogo, grupos, m
       const { gerarAPAC: gerar } = await import("./apac.js");
       const bytes = await gerar(dadosAPAC({ pac, med, solic: s, catalogo, motivoPadrao, obsAPAC, cid, diagnostico }).pdf);
       abrirPDF(bytes, `APAC - ${pac.nome || "paciente"}.pdf`, baixar);
-    } catch (e) { setErro(String(e.message || e)); }
+    } catch (e) { setErro(textoErroPDF(e)); }
     setGerando(false);
   };
 
@@ -245,7 +245,7 @@ export function SolicitarExames({ pac, med, solic, setSolic, catalogo, grupos, m
               <textarea rows={4} value={s.apacObs || `${motivo}\n${obsAPAC}`} onChange={(e) => set("apacObs", e.target.value)} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-700" />
             </label>
             {(!med.cnes || !med.cns) && <p className="text-[11px] text-amber-700">CNES e CNS do médico vêm do Perfil do médico.</p>}
-            {erro && <Aviso tom="rose">{erro}</Aviso>}
+            <ErroPDF erro={erro} />
             <div className="grid grid-cols-2 gap-2">
               <button onClick={() => gerarAPAC(false)} disabled={gerando} className="flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 disabled:opacity-50">
                 {gerando ? <Loader2 size={16} className="animate-spin" /> : <ExternalLink size={16} />} Abrir APAC

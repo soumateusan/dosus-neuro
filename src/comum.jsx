@@ -138,3 +138,21 @@ export function DataAplicacao({ valor, onChange }) {
     </label>
   );
 }
+
+/* erro ao gerar/abrir PDF. Depois de uma publicação, uma aba aberta com a versão anterior pede
+   arquivos que não existem mais no servidor: nesse caso, pede para recarregar (os dados já estão salvos). */
+const VERSAO_ANTIGA = /dynamically imported module|Importing a module script failed|error loading dynamically|Failed to fetch|Unable to preload/i;
+export const textoErroPDF = (e) => {
+  const m = String(e?.message || e || "");
+  return VERSAO_ANTIGA.test(m) ? "O DOSUS foi atualizado enquanto esta página estava aberta. Recarregue a página (seus dados já estão salvos) e tente de novo." : m;
+};
+export function ErroPDF({ erro }) {
+  if (!erro) return null;
+  const antiga = erro.startsWith("O DOSUS foi atualizado");
+  return (
+    <Aviso tom="rose">
+      {erro}
+      {antiga && <button onClick={() => window.location.reload()} className="ml-2 rounded bg-rose-700 px-2 py-0.5 text-xs font-semibold text-white">Recarregar</button>}
+    </Aviso>
+  );
+}

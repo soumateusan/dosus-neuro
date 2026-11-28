@@ -3,7 +3,7 @@
    LME e laudo APAC saem num único PDF. Cada patologia passa a lista de documentos. */
 import { useState } from "react";
 import { Printer, FileDown, ExternalLink, Loader2, CheckCircle2, AlertTriangle } from "lucide-react";
-import { Cartao, Aviso } from "./comum.jsx";
+import { Cartao, Aviso, ErroPDF, textoErroPDF } from "./comum.jsx";
 import { abrirPDF } from "./lme-util.js";
 
 function Item({ on, set, nome, falta, extra, desab }) {
@@ -55,7 +55,7 @@ export function ImprimirTudo({ pac, d, der, med, docs, dadosLME, apac }) {
         pgs.forEach((p) => final.addPage(p));
       }
       abrirPDF(await final.save(), `${pdfSel.map((k) => k.toUpperCase()).join(" + ")} - ${pac.nome || "paciente"}.pdf`, baixar);
-    } catch (e) { setErro(String(e.message || e)); }
+    } catch (e) { setErro(textoErroPDF(e)); }
     setGerando(false);
   };
 
@@ -94,7 +94,7 @@ export function ImprimirTudo({ pac, d, der, med, docs, dadosLME, apac }) {
           <Item on={sel.apac} set={set("apac")} nome={temExames ? `Laudo APAC (${Math.min(apac.itens.length, 6)} procedimento${apac.itens.length > 1 ? "s" : ""})` : "Laudo APAC — marque exame de imagem na aba Exames"}
             desab={!temExames} falta={[]} />
         </div>
-        {erro && <div className="mt-2"><Aviso tom="rose">{erro}</Aviso></div>}
+        {erro && <div className="mt-2"><ErroPDF erro={erro} /></div>}
         <div className="mt-3 grid grid-cols-2 gap-2">
           <button onClick={() => gerarPDF(false)} disabled={gerando || !pdfSel.length}
             className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 disabled:opacity-40">
