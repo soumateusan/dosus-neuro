@@ -7,7 +7,7 @@ export const novoDislipidemia = () => ({
   cid: "",
   tipo: "inicio",
   hist: {
-    historia: "", comorbidades: "", outrosMeds: "", tratPrevio: null, tratTexto: "",
+    inicio: "", historia: "", comorbidades: "", outrosMeds: "", tratPrevio: null, tratTexto: "",
     lab: { ct: "", hdl: "", tg: "", ldl: "", data: "" },
     semPotencial: false,
   },

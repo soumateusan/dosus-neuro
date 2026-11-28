@@ -1,76 +1,74 @@
 import { cids, nomeCrise, inclusao, PORTARIA, pedidos, apresentacoes } from "./dados.js";
 import { idadeDe } from "../pacienteComum.jsx";
+import {
+  fmt, minusc, maiusc, semPonto, fazCidDesc, tempoLivre, inicioLivre, aberturaPaciente,
+  textoSolicitado, cabecalhoRelatorio, fechoRelatorio,
+} from "../textoComum.js";
 
-const fmt = (iso) => (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso.split("-").reverse().join("/") : iso || "");
-const minusc = (s) => s.charAt(0).toLowerCase() + s.slice(1);
-const semPonto = (s) => String(s || "").trim().replace(/[.;]\s*$/, "");
+export const cidDesc = fazCidDesc(cids);
 
-export const cidDesc = (cod) => cids.find((c) => c.cod === cod)?.desc || "";
-const sexoTxt = (p) => (p.sexo === "F" ? "sexo feminino" : p.sexo === "M" ? "sexo masculino" : "");
+/* tempo de doença: idade de início, em campo livre.
+   tempoDoenca → "aos 14 anos" (depois de "Início dos sintomas");
+   inicioDoenca → "início aos 14 anos" (depois do diagnóstico). */
+const tempoDoenca = (h) => tempoLivre(h.idadeInicio, "aos");
+const inicioDoenca = (h) => inicioLivre(h.idadeInicio, "aos");
 
-export function textoCrises(d, der) {
+const textoCrises = (d, der) => {
   const l = der.crisesMarcadas.map((id) => nomeCrise[id]).filter(Boolean);
   if (d.crisesOutras?.trim()) l.push(semPonto(d.crisesOutras));
   return l.join("; ");
-}
+};
 const textoEEG = (h) => (h.eegLaudo || h.eegData ? `EEG${h.eegData ? ` (${fmt(h.eegData)})` : ""}${h.eegLaudo ? `: ${semPonto(h.eegLaudo)}` : ""}` : "");
 const textoRM = (h) => (h.rmLaudo || h.rmData ? `RM do encéfalo${h.rmData ? ` (${fmt(h.rmData)})` : ""}${h.rmLaudo ? `: ${semPonto(h.rmLaudo)}` : ""}` : "");
 const textoEmUso = (der) => der.emUso.map((x) => x.nome.split("/")[0].toLowerCase()).join(" + ");
-const sn = (v) => (v === "sim" ? "sim" : v === "nao" ? "não" : "—");
-
-const textoSolicitado = (der) => der.fams.map((f) => {
-  const aps = [...new Set(der.itens.map((i) => i.ap).filter((ap) => apresentacoes[ap].fam === f))];
-  return aps.map((ap) => apresentacoes[ap].lme).join(" e ");
-}).join("; ");
+const sn = (x) => (x === "sim" ? "sim" : x === "nao" ? "não" : "—");
 
 /* campo 11 do LME */
 export function anamneseLME(pac, d, der) {
   const h = d.hist, idade = idadeDe(pac);
+  const t = inicioDoenca(h);
   const p = [];
-  p.push(`Paciente${idade ? ` de ${idade} anos` : ""}${sexoTxt(pac) ? `, ${sexoTxt(pac)}` : ""}, com epilepsia${h.idadeInicio ? ` desde os ${semPonto(h.idadeInicio)}` : ""}${h.etiologia ? ` (${minusc(semPonto(h.etiologia))})` : ""}.`);
+  p.push(`${aberturaPaciente(pac, idade)}epilepsia${t ? `, ${t}` : ""}${h.etiologia ? ` (${minusc(semPonto(h.etiologia))})` : ""}.`);
   const cr = textoCrises(d, der);
   if (cr) p.push(`Crises (ILAE 2017): ${cr}.`);
   if (h.frequencia) p.push(`Frequência: ${minusc(semPonto(h.frequencia))}.`);
   const ex = [textoEEG(h), textoRM(h)].filter(Boolean).join(". ");
   if (ex) p.push(`${ex}.`);
-  const t = d.trat;
-  if (t.mono1 === "sim" || t.mono2 === "sim") p.push(`Falha ou intolerância à ${t.mono2 === "sim" ? "primeira e à segunda monoterapia" : "primeira monoterapia"}${h.tratTexto ? ` (${minusc(semPonto(h.tratTexto))})` : ""}.`);
+  const t2 = d.trat;
+  if (t2.mono1 === "sim" || t2.mono2 === "sim") p.push(`Falha ou intolerância à ${t2.mono2 === "sim" ? "primeira e à segunda monoterapia" : "primeira monoterapia"}${h.tratTexto ? ` (${minusc(semPonto(h.tratTexto))})` : ""}.`);
   else if (h.tratTexto) p.push(`Tratamento prévio: ${minusc(semPonto(h.tratTexto))}.`);
   if (der.emUso.length) p.push(`Em uso: ${textoEmUso(der)}.`);
-  if (d.tipo !== "inicio" && t.justif) p.push(`Justificativa: ${minusc(semPonto(t.justif))}.`);
+  if (d.tipo !== "inicio" && t2.justif) p.push(`Justificativa: ${minusc(semPonto(t2.justif))}.`);
   p.push("Diagnóstico estabelecido de epilepsia, sem critérios de exclusão do PCDT.");
   return p.join(" ");
 }
 
 /* relatório médico (alternativa ao formulário de acesso) */
 export function textoRelatorio(pac, d, der, med) {
-  const h = d.hist, t = d.trat, idade = idadeDe(pac);
-  const L = ["RELATÓRIO MÉDICO — EPILEPSIA", ""];
-  L.push(`Paciente: ${pac.nome || "_______________"}${idade ? `, ${idade} anos` : ""}${sexoTxt(pac) ? `, ${sexoTxt(pac)}` : ""}.`);
-  if (pac.cns || pac.cpf) L.push([pac.cns && `CNS ${pac.cns}`, pac.cpf && `CPF ${pac.cpf}`].filter(Boolean).join(" · ") + ".");
-  L.push(`CID-10: ${d.cid || "___"}${d.cid ? ` — ${cidDesc(d.cid)}` : ""}.`);
+  const h = d.hist, t = d.trat;
+  const tempo = tempoDoenca(h);
+  const L = cabecalhoRelatorio({ titulo: "EPILEPSIA", pac, idade: idadeDe(pac), cid: d.cid, cidDesc });
   L.push("", "HISTÓRIA CLÍNICA");
-  L.push(`${semPonto(h.descricao) || "___"}.` + (h.idadeInicio ? ` Início dos sintomas aos ${semPonto(h.idadeInicio)}.` : "")
+  L.push((semPonto(h.descricao) ? `${semPonto(h.descricao)}.` : "___") + (tempo ? ` Início dos sintomas ${tempo}.` : "")
     + (h.etiologia ? ` Etiologia: ${minusc(semPonto(h.etiologia))}.` : "") + (h.frequencia ? ` Frequência das crises: ${minusc(semPonto(h.frequencia))}.` : "")
     + (h.ultimaCrise ? ` Última crise: ${semPonto(h.ultimaCrise)}.` : "") + (h.comorbidades ? ` Comorbidades: ${minusc(semPonto(h.comorbidades))}.` : ""));
   L.push("", "DIAGNÓSTICO E CLASSIFICAÇÃO DAS CRISES (ILAE 2017)");
-  L.push(`${textoCrises(d, der) || "___"}.`);
+  const cr = textoCrises(d, der);
+  L.push(cr ? `${maiusc(cr)}.` : "___");
   const incl = inclusao.filter((_, i) => d.incl[i]).map((x) => minusc(semPonto(x)));
   if (incl.length) L.push(`Critério de inclusão: ${incl.join("; ")}.`);
   const ex = [textoEEG(h), textoRM(h)].filter(Boolean);
   if (ex.length) L.push(`${ex.join(". ")}.`);
   L.push("", "TRATAMENTO MEDICAMENTOSO");
   L.push(`Primeira monoterapia com intolerância ou falha: ${sn(t.mono1)}. Segunda monoterapia com intolerância ou falha: ${sn(t.mono2)}. Em associação medicamentosa: ${sn(t.assoc)}.`);
-  if (h.tratTexto) L.push(`Tratamentos realizados: ${semPonto(h.tratTexto)}.`);
+  if (h.tratTexto) L.push(`Tratamentos realizados: ${minusc(semPonto(h.tratTexto))}.`);
   if (der.emUso.length) L.push(`Fármacos antiepilépticos em uso: ${textoEmUso(der)}.`);
-  if (t.justif) L.push(`Justificativa da associação: ${semPonto(t.justif)}.`);
+  if (t.justif) L.push(`Justificativa da associação: ${minusc(semPonto(t.justif))}.`);
   L.push("", "CRITÉRIOS DE EXCLUSÃO");
   L.push("Diagnóstico de epilepsia estabelecido, sem suspeita de eventos paroxísticos não epilépticos. Sem intolerância, hipersensibilidade ou contraindicação ao medicamento solicitado.");
   L.push("", "CONDUTA");
-  L.push(der.itens.length ? `Solicito ${textoSolicitado(der)}, conforme o Protocolo Clínico e Diretrizes Terapêuticas da Epilepsia (${PORTARIA.replace("PORTARIA CONJUNTA", "Portaria Conjunta").replace(" DE JUNHO DE ", " de junho de ").replace(", DE ", ", de ")}).` : "___");
-  if (d.rel.extra) L.push("", d.rel.extra.trim());
-  L.push("", `${med.cidade ? `${med.cidade}, ` : ""}${fmt(d.lme.data)}`);
-  L.push(`${med.nome || "_______________"} — CRM ${med.crm || "____"}/${med.uf || "__"}`);
+  L.push(der.itens.length ? `Solicito ${textoSolicitado(der, apresentacoes)}, conforme o Protocolo Clínico e Diretrizes Terapêuticas da Epilepsia (${PORTARIA.replace("PORTARIA CONJUNTA", "Portaria Conjunta").replace(" DE JUNHO DE ", " de junho de ").replace(", DE ", ", de ")}).` : "___");
+  L.push(...fechoRelatorio(d, med));
   return L.join("\n");
 }
 

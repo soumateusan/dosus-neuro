@@ -3,7 +3,7 @@ import { Txt, Escolha, Cartao, fmt } from "../comum.jsx";
 import { cids, apresentacoes, familias, esquemas, exames, examesComplementares, criterios, avaliaCriterio, documentos, unidades, LINK_SESAB } from "./dados.js";
 import { anosParaEscIdx } from "./processo.js";
 import { CartaoSolicitacao, CartoesIdentificacao } from "../pacienteComum.jsx";
-import { configSolicitacao } from "./solic.js";
+import { configSolicitacao } from "./textos.js";
 import { SolicitarExames } from "../solicitacao.jsx";
 import { LinhaExame } from "../exames.jsx";
 import { Prescricao as PrescricaoBase } from "../prescricao.jsx";

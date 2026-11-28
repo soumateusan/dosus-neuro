@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Search, FolderOpen, RefreshCw, Trash2, Download, Upload, Plus, ShieldCheck } from "lucide-react";
 import { db, apagarPaciente, exportarBackup, importarBackup } from "./db.js";
 import { Aviso } from "./comum.jsx";
-import { idadeDe } from "./alzheimer/processo.js";
+import { idadeDe } from "./pacienteComum.jsx";
 
 const tipoTxt = { inicio: "início", continuidade: "renovação", troca: "troca/aumento" };
 const semAcento = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();

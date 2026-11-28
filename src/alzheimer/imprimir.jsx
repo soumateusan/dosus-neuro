@@ -3,9 +3,9 @@ import { PacienteCtx } from "../shared/ui.jsx";
 import { MEEM } from "../shared/meem.jsx";
 import { CDR } from "../shared/cdr.jsx";
 import { Termo, Acesso, dadosLME } from "./documentos.jsx";
-import { configSolicitacao } from "./solic.js";
+import { configSolicitacao } from "./textos.js";
 import { dadosAPAC } from "../solicitacao.jsx";
-import { idadeDe } from "./processo.js";
+import { idadeDe } from "../pacienteComum.jsx";
 import { ImprimirTudo as Base } from "../imprimirTudo.jsx";
 
 export function ImprimirTudo(props) {

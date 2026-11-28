@@ -191,6 +191,7 @@ export function Paciente(props) {
       <CartoesIdentificacao pac={pac} upP={upP} />
       <Cartao titulo="História clínica" sub="Alimenta a anamnese do LME, o formulário de acesso e o relatório.">
         <div className="grid gap-3">
+          <Txt rot="Início da dislipidemia" ph="ex.: desde 2019 / há 5 anos" valor={h.inicio} onChange={(x) => up("hist.inicio", x)} />
           <Txt area linhas={3} rot="História e fatores de risco" ph="ex.: IAM em 2023 com angioplastia; LDL fora da meta apesar de dieta e atividade física"
             valor={h.historia} onChange={(x) => up("hist.historia", x)} />
           <Txt area linhas={2} rot="Comorbidades" valor={h.comorbidades} onChange={(x) => up("hist.comorbidades", x)} />

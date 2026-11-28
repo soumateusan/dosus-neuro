@@ -1,21 +1,16 @@
 import { cids, apresentacoes, fatoresDM, aterosclerose, exclusao, PORTARIA, pedidos } from "./dados.js";
+import {
+  fmt, minusc, maiusc, semPonto, lista, fazCidDesc, inicioLivre, aberturaPaciente,
+  textoSolicitado, cabecalhoRelatorio, fechoRelatorio,
+} from "../textoComum.js";
 
-const fmt = (iso) => (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso.split("-").reverse().join("/") : iso || "");
-/* não rebaixa siglas (IAM, AIT...) */
-const minusc = (s) => (/^[A-ZÀ-Ý]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
-const maiusc = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-const semPonto = (s) => String(s || "").trim().replace(/[.;]\s*$/, "");
-const sexoTxt = (p) => (p.sexo === "F" ? "sexo feminino" : p.sexo === "M" ? "sexo masculino" : "");
+export const cidDesc = fazCidDesc(cids);
 
-export const cidDesc = (cod) => cids.find((c) => c.cod === cod)?.desc || "";
-
-const textoSolicitado = (der) => der.fams.map((f) => {
-  const aps = [...new Set(der.itens.map((i) => i.ap).filter((ap) => apresentacoes[ap].fam === f))];
-  return aps.map((ap) => apresentacoes[ap].lme).join(" e ");
-}).join("; ");
+/* tempo de doença: campo livre ("desde 2019", "há 5 anos") */
+const tempoDoenca = (h) => inicioLivre(h.inicio, "há");
 
 /* perfil lipídico em uma linha */
-export function textoLipidios(d, der) {
+const textoLipidios = (d, der) => {
   const l = der.lip;
   const p = [
     l.ct != null && `CT ${l.ct}`,
@@ -25,27 +20,28 @@ export function textoLipidios(d, der) {
     l.tg != null && `TG ${l.tg}`,
   ].filter(Boolean);
   return p.length ? `${p.join(", ")} mg/dL${d.hist.lab.data ? ` (${fmt(d.hist.lab.data)})` : ""}` : "";
-}
+};
 
 /* critérios associados presentes, em frases curtas */
 function criterios(d, der) {
   const f = d.form, l = [];
   if (der.critA) {
     const fat = fatoresDM.filter(([id]) => f.fatores?.[id]).map(([id, n]) => (id === "hf" ? "história familiar de DAC precoce" : id === "has" ? "HAS" : minusc(n)));
-    l.push(`diabetes melito associado a ${fat.join(", ")}`);
+    l.push(`diabetes melito associado a ${lista(fat)}`);
   }
   if (der.critB) l.push(`escore de risco de Framingham superior a 10% em 10 anos${f.framPct ? ` (${String(f.framPct).replace(".", ",")}%)` : ""}`);
   if (der.critC) l.push(`doença aterosclerótica clínica (${aterosclerose.filter((_, i) => f.ateros[i]).map((t) => minusc(semPonto(t.split(";")[0]))).join("; ")})`);
   if (der.critD) l.push(`diagnóstico definitivo de hipercolesterolemia familiar (${der.hf.total} pontos no Quadro 1)`);
   return l;
 }
-const tipoDislip = (f) => [f.hipercol && "hipercolesterolemia", f.hipertrig && "hipertrigliceridemia"].filter(Boolean).join(" e ");
+const tipoDislip = (f) => lista([f.hipercol && "hipercolesterolemia", f.hipertrig && "hipertrigliceridemia"]);
 
+/* campo 11 do LME */
 export function anamneseLME(pac, d, der) {
   const f = d.form, h = d.hist, idade = der.idade;
+  const t = tempoDoenca(h);
   const p = [];
-  const tipo = tipoDislip(f);
-  p.push(`Paciente${idade ? ` de ${idade} anos` : ""}${sexoTxt(pac) ? `, ${sexoTxt(pac)}` : ""}, com ${tipo || "dislipidemia"}.`);
+  p.push(`${aberturaPaciente(pac, idade)}${tipoDislip(f) || "dislipidemia"}${t ? `, ${t}` : ""}.`);
   const lip = textoLipidios(d, der);
   if (lip) p.push(`Perfil lipídico: ${lip}.`);
   const c = criterios(d, der);
@@ -56,15 +52,14 @@ export function anamneseLME(pac, d, der) {
   return p.join(" ");
 }
 
+/* relatório médico (alternativa ao formulário de acesso) */
 export function textoRelatorio(pac, d, der, med) {
-  const h = d.hist, f = d.form, idade = der.idade;
-  const L = ["RELATÓRIO MÉDICO — DISLIPIDEMIA", ""];
-  L.push(`Paciente: ${pac.nome || "_______________"}${idade ? `, ${idade} anos` : ""}${sexoTxt(pac) ? `, ${sexoTxt(pac)}` : ""}.`);
-  if (pac.cns || pac.cpf) L.push([pac.cns && `CNS ${pac.cns}`, pac.cpf && `CPF ${pac.cpf}`].filter(Boolean).join(" · ") + ".");
-  L.push(`CID-10: ${d.cid ? `${d.cid} — ${cidDesc(d.cid)}` : "___"}.`);
+  const h = d.hist, f = d.form;
+  const t = tempoDoenca(h);
+  const L = cabecalhoRelatorio({ titulo: "DISLIPIDEMIA", pac, idade: der.idade, cid: d.cid, cidDesc });
   L.push("", "HISTÓRIA CLÍNICA");
   const tipo = tipoDislip(f);
-  L.push(`${tipo ? `${maiusc(tipo)}.` : "Dislipidemia."}${h.historia ? ` ${maiusc(semPonto(h.historia))}.` : ""}${h.comorbidades ? ` Comorbidades: ${minusc(semPonto(h.comorbidades))}.` : ""}`);
+  L.push(`${maiusc(tipo || "dislipidemia")}${t ? `, ${t}` : ""}.${h.historia ? ` ${maiusc(semPonto(h.historia))}.` : ""}${h.comorbidades ? ` Comorbidades: ${minusc(semPonto(h.comorbidades))}.` : ""}`);
   const lip = textoLipidios(d, der);
   L.push(lip ? `Perfil lipídico: ${lip}.` : "Perfil lipídico: ___");
   L.push("", "CRITÉRIOS DE INCLUSÃO (PCDT)");
@@ -72,7 +67,7 @@ export function textoRelatorio(pac, d, der, med) {
   L.push(c.length ? `${maiusc(tipo || "dislipidemia")} associada a: ${c.join("; ")}.` : "___");
   L.push("", "CRITÉRIOS DE EXCLUSÃO");
   L.push(der.excluido
-    ? `ATENÇÃO: ${exclusao.filter((_, i) => f.exclusao[i]).map((t) => minusc(semPonto(t))).join("; ")}.`
+    ? `ATENÇÃO: ${exclusao.filter((_, i) => f.exclusao[i]).map((x) => minusc(semPonto(x))).join("; ")}.`
     : "Ausência de hipotireoidismo descompensado, de doença hepática aguda ou crônica grave e de hipersensibilidade ao medicamento" +
       (der.fertil ? "; paciente em uso de contracepção segura, orientada quanto aos riscos na gestação." : pac.sexo === "F" ? "; sem potencial gestacional." : "."));
   L.push("", "TRATAMENTO");
@@ -80,13 +75,12 @@ export function textoRelatorio(pac, d, der, med) {
   L.push("Orientado(a) quanto às medidas não farmacológicas (dieta, atividade física, controle do peso e cessação do tabagismo).");
   if (h.outrosMeds) L.push(`Outros medicamentos: ${minusc(semPonto(h.outrosMeds))}.`);
   L.push("", "CONDUTA");
-  L.push(der.itens.length ? `Solicito ${textoSolicitado(der)}, conforme o Protocolo Clínico e Diretrizes Terapêuticas da Dislipidemia: prevenção de eventos cardiovasculares e pancreatite (${PORTARIA}).` : "___");
-  if (d.rel.extra) L.push("", d.rel.extra.trim());
-  L.push("", `${med.cidade ? `${med.cidade}, ` : ""}${fmt(d.lme.data)}`);
-  L.push(`${med.nome || "_______________"} — CRM ${med.crm || "____"}/${med.uf || "__"}`);
+  L.push(der.itens.length ? `Solicito ${textoSolicitado(der, apresentacoes)}, conforme o Protocolo Clínico e Diretrizes Terapêuticas da Dislipidemia: prevenção de eventos cardiovasculares e pancreatite (${PORTARIA}).` : "___");
+  L.push(...fechoRelatorio(d, med));
   return L.join("\n");
 }
 
+/* configuração da solicitação de exames (aba Exames) */
 export function configSolicitacao(pac, d, der) {
   const ok = (ref) => der.exStatus.find((e) => e.id === ref)?.sit.ok;
   const obrigRefs = der.exStatus.map((e) => e.id);

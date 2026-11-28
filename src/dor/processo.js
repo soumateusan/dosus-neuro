@@ -1,5 +1,6 @@
 import { hojeISO } from "../shared/ui.jsx";
 import { idadeDe } from "../pacienteComum.jsx";
+import { semPonto } from "../textoComum.js";
 import { apresentacoes, familias, associacoesProibidas, exigeLanssDn4, terapiasPrevias, lanss, dn4Itens, tiposDor, descritores } from "./dados.js";
 
 export const novaDor = () => ({
@@ -44,8 +45,8 @@ export function escalas(esc = {}) {
 export function previasTexto(form) {
   const p = form.previas || {}, l = [];
   Object.entries(terapiasPrevias).forEach(([tipo, sec]) => {
-    sec.itens.forEach((nome, i) => { const r = p[`${tipo}:${i}`]; if (r?.on) l.push(`${nome}${r.txt ? ` (${r.txt.trim()})` : ""}`); });
-    const o = p[`${tipo}:outros`]; if (o?.on && o.txt) l.push(o.txt.trim());
+    sec.itens.forEach((nome, i) => { const r = p[`${tipo}:${i}`]; if (r?.on) l.push(`${nome}${r.txt ? ` (${semPonto(r.txt)})` : ""}`); });
+    const o = p[`${tipo}:outros`]; if (o?.on && o.txt) l.push(semPonto(o.txt));
   });
   return [...new Set(l)];
 }

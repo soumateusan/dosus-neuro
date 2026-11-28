@@ -20,8 +20,6 @@ export const novoAlzheimer = () => ({
   docs: { ident: false, resid: false },
 });
 
-export { pacienteVazio, idadeDe } from "../pacienteComum.jsx";
-
 export function anosParaEscIdx(anos) {
   if (anos === "" || anos == null) return null;
   const a = Number(anos);
