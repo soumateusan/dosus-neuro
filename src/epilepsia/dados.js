@@ -138,7 +138,7 @@ export const examesMonitoramento = [
 
 /* pedidos de exame (códigos SIGTAP editáveis na tela — confira no SIGTAP) */
 export const pedidos = [
-  { id: "eeg", nome: "Eletroencefalograma (EEG)", cod: "0211050083", ref: "eeg", grupo: "imagem" },
+  { id: "eeg", nome: "Eletroencefalograma em vigília e sono espontâneo (EEG)", cod: "0211050040", ref: "eeg", grupo: "imagem" },
   { id: "rm", nome: "Ressonância magnética de crânio", cod: "0207010064", ref: "rm", grupo: "imagem" },
   { id: "hemo", nome: "Hemograma completo", cod: "0202020380", ref: "hemo", grupo: "lab" },
   { id: "plaq", nome: "Contagem de plaquetas", cod: "0202020029", ref: "hemo", grupo: "lab" },

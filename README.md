@@ -60,6 +60,14 @@ descritores verbais/EVA, LANSS e DN4 pontuados e impressos no modelo da SESAB; a
 (morfina + metadona, codeína + morfina, codeína + metadona); receita de opioide limitada a 30 dias; termo, relatório,
 pedido dos exames de monitoramento anual e Imprimir tudo.
 
+## Miastenia gravis
+
+Segue o PCDT (Portaria Conjunta nº 11/2022) e o fluxo da SESAB/BA de outubro/2026: CIDs G70.0 e G70.2; piridostigmina,
+azatioprina, ciclosporina e imunoglobulina com esquemas prontos e dose-alvo pelo peso; confirmação do diagnóstico (anti-AChR,
+eletroneuromiografia, prova terapêutica); formulário de acesso (Osserman e Genkins, MGFA, grupos musculares, tratamentos
+prévios, justificativa); alertas de dose máxima, gestação, miastenia congênita, anti-MuSK e quantidade máxima do SIGTAP;
+exames de abertura ou, na renovação, só os de monitoramento do medicamento; termo, relatório e Imprimir tudo.
+
 **Receita:** a quantidade sai em algarismos e por extenso (exigência da Portaria 344/1998 para controle especial).
 
 **Login com Google:** cada conta tem o próprio perfil e os próprios pacientes, guardados no Firestore em

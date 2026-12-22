@@ -35,7 +35,9 @@ export function textoReceita(pac, d, der, med, apresentacoes) {
   if (pac.cpf || pac.cns) linhas.push([pac.cpf && `CPF: ${pac.cpf}`, pac.cns && `CNS: ${pac.cns}`].filter(Boolean).join(" · "));
   linhas.push("");
   const vias = new Set(der.itens.map((i) => (apresentacoes[i.ap].via || (apresentacoes[i.ap].un === "adesivo" ? "transdérmico" : "oral"))));
-  linhas.push(`USO ${[...vias].map((x) => x.toUpperCase()).join(" E ")} — USO CONTÍNUO`);
+  /* continuo: false = tratamento de curto prazo (ex.: imunoglobulina) */
+  const continuo = der.itens.every((i) => apresentacoes[i.ap].continuo !== false);
+  linhas.push(`USO ${[...vias].map((x) => x.toUpperCase()).join(" E ")}${continuo ? " — USO CONTÍNUO" : ""}`);
   linhas.push("");
   der.itens.forEach((it, n) => {
     const ap = apresentacoes[it.ap];
@@ -104,7 +106,7 @@ export function Prescricao({ pac, d, up, der, med, cat }) {
                 <div className="flex items-center justify-between gap-2">
                   <select value={it.ap} onChange={(e) => setItem(k, "ap", e.target.value)}
                     className="flex-1 min-w-0 rounded-lg border border-slate-200 px-2 py-1.5 text-sm font-semibold text-slate-800 bg-white">
-                    {Object.entries(apresentacoes).map(([id, a]) => <option key={id} value={id}>{a.nome} — grupo {a.grupo}</option>)}
+                    {Object.entries(apresentacoes).map(([id, a]) => <option key={id} value={id}>{a.nome}{a.grupo ? ` — grupo ${a.grupo}` : ""}</option>)}
                   </select>
                   <button onClick={() => setItens(itens.filter((_, i) => i !== k))} className="text-slate-400 hover:text-rose-600 p-1"><Trash2 size={16} /></button>
                 </div>

@@ -221,9 +221,9 @@ export const pedidos = [
   { id: "ureia", nome: "Dosagem de ureia", cod: "0202010694", ref: "ureia", grupo: "lab" },
   { id: "tsh", nome: "Dosagem de hormônio tireoestimulante (TSH)", cod: "0202060250", ref: "tsh", grupo: "lab" },
   { id: "vdrl", nome: "Teste não treponêmico para detecção de sífilis (VDRL)", cod: "0202031110", ref: "sifilis", grupo: "lab" },
-  { id: "hiv", nome: "Pesquisa de anticorpos anti-HIV-1 + HIV-2", cod: "0202030300", ref: "hiv", grupo: "lab" },
+  { id: "hiv", nome: "Pesquisa laboratorial de antígenos de HIV e/ou anticorpos anti-HIV-1 ou anti-HIV-2", cod: "0202031500", ref: "hiv", grupo: "lab" },
   { id: "b12", nome: "Dosagem de vitamina B12", cod: "0202010708", ref: "b12", grupo: "lab" },
-  { id: "folato", nome: "Dosagem de ácido fólico", cod: "0202010376", ref: "b12", grupo: "lab" },
+  { id: "folato", nome: "Dosagem de folato (ácido fólico)", cod: "0202010406", ref: "b12", grupo: "lab" },
 ];
 
 /* 0207010064 → 02.07.01.006-4 */
