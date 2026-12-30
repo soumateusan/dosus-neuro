@@ -9,6 +9,13 @@ const LINHAS = {
     "Diretoria de Assistência Farmacêutica – DASF",
     "Coordenação de Assistência Farmacêutica na Atenção Especializada - COAFE",
   ],
+  /* formulário e termo da esclerose múltipla (03/2026): superintendência antes da secretaria */
+  em: [
+    "Superintendência de Assistência Farmacêutica, Ciência e Tecnologia em Saúde - SAFTEC",
+    "Secretaria da Saúde do Estado da Bahia - SESAB",
+    "Diretoria de Assistência Farmacêutica – DASF",
+    "Coordenação de Assistência Farmacêutica na Atenção Especializada - COAFE",
+  ],
   /* documentos de distonias (04/2026): sem siglas e com a diretoria em negrito */
   simples: [
     "Secretaria da Saúde do Estado da Bahia",

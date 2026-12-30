@@ -3,7 +3,8 @@ import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { Cartao, TextoPronto, Imprimir, Faltando, fmt } from "./comum.jsx";
 
-const plural = (un, n) => (n === 1 ? un : un === "cápsula" ? "cápsulas" : un === "comprimido" ? "comprimidos" : un === "adesivo" ? "adesivos" : "frascos");
+const plural = (un, n) => (n === 1 ? un : un === "cápsula" ? "cápsulas" : un === "comprimido" ? "comprimidos" : ["adesivo", "seringa", "caneta"].includes(un) ? `${un}s` : "frascos");
+const FEM = ["cápsula", "seringa", "caneta"];
 
 /* número por extenso (0–9999), exigido na receita de controle especial; fem = "cápsula" */
 const UN = ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
@@ -29,7 +30,7 @@ export function extenso(n, fem = false) {
 
 /* texto para colar na prescrição eletrônica */
 export function textoReceita(pac, d, der, med, apresentacoes) {
-  const qtdTexto = (ap, n) => `${n} (${extenso(n, apresentacoes[ap].un === "cápsula")}) ${plural(apresentacoes[ap].un, n)}`;
+  const qtdTexto = (ap, n) => `${n} (${extenso(n, FEM.includes(apresentacoes[ap].un))}) ${plural(apresentacoes[ap].un, n)}`;
   const linhas = [];
   linhas.push(`Paciente: ${pac.nome || "_______________"}`);
   if (pac.cpf || pac.cns) linhas.push([pac.cpf && `CPF: ${pac.cpf}`, pac.cns && `CNS: ${pac.cns}`].filter(Boolean).join(" · "));

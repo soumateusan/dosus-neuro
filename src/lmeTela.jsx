@@ -47,7 +47,7 @@ export function LME({ pac, d, up, der, med, irPerfil, dadosLME, anamneseAuto }) 
 
       <Cartao titulo="11 — Anamnese" direita={d.lme.anamneseEditada && (
         <button onClick={() => { up("lme.anamneseEditada", false); up("lme.anamnese", ""); }} className="flex items-center gap-1 text-xs text-teal-700 font-semibold"><RefreshCw size={12} /> refazer automática</button>
-      )} sub={d.lme.anamneseEditada ? "Editada manualmente." : "Gerada automaticamente da história, MEEM, CDR e neuroimagem. Edite se quiser."}>
+      )} sub={d.lme.anamneseEditada ? "Editada manualmente." : "Gerada automaticamente da história e dos dados clínicos. Edite se quiser."}>
         <textarea rows={6} value={anamnese} onChange={(e) => { up("lme.anamnese", e.target.value); up("lme.anamneseEditada", true); }}
           className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 leading-relaxed" />
         <p className={"text-[11px] mt-1 " + (anamnese.length > 900 ? "text-amber-600" : "text-slate-400")}>{anamnese.length} caracteres{anamnese.length > 900 ? " — texto longo, a fonte ficará pequena no PDF" : ""}</p>

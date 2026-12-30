@@ -19,9 +19,9 @@ export function LinhaExame({ ex, reg, set, destaque }) {
           {r.feito && (
             <div className="mt-2 grid grid-cols-[9.5rem_1fr] gap-2">
               <input type="date" value={r.data || ""} onChange={(e) => set({ ...r, data: e.target.value })}
-                className="rounded-lg border border-slate-200 px-2 py-1.5 text-sm" />
+                className="min-w-0 rounded-lg border border-slate-200 px-2 py-1.5 text-sm" />
               {ex.id !== "img" && <input placeholder="resultado (opcional)" value={r.resultado || ""} onChange={(e) => set({ ...r, resultado: e.target.value })}
-                className="rounded-lg border border-slate-200 px-2 py-1.5 text-sm" />}
+                className="min-w-0 rounded-lg border border-slate-200 px-2 py-1.5 text-sm" />}
             </div>
           )}
         </div>

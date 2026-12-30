@@ -90,7 +90,13 @@ export async function gerarLME(dados) {
   txt("Anamnese", dados.anamnese, (dados.anamnese || "").length > 900 ? 6.5 : 7.5);
 
   if (dados.tratPrevio != null) marcarRadio(form, RADIO.tratPrevio.campo, dados.tratPrevio ? RADIO.tratPrevio.sim : RADIO.tratPrevio.nao);
-  if (dados.tratPrevio) txt("Tratamento", dados.tratTexto);
+  if (dados.tratPrevio) {
+    /* campo de uma linha só: a letra diminui até o texto caber */
+    const larg = form.getField("Tratamento").acroField.getWidgets()[0].getRectangle().width - 6;
+    let tam = 10;
+    while (tam > 5 && fonte.widthOfTextAtSize(limpa(dados.tratTexto), tam) > larg) tam -= 0.5;
+    txt("Tratamento", dados.tratTexto, tam);
+  }
   marcarRadio(form, RADIO.incapaz.campo, dados.incapaz ? RADIO.incapaz.sim : RADIO.incapaz.nao);
   if (dados.incapaz) txt("Nome do Responsável", dados.responsavel);
 

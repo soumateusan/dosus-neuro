@@ -6,6 +6,7 @@ import { dislipidemia } from "./dislipidemia/index.jsx";
 import { dor } from "./dor/index.jsx";
 import { miastenia } from "./miastenia/index.jsx";
 import { toxina } from "./toxina/index.jsx";
+import { esclerose } from "./esclerose/index.jsx";
 
 export const patologias = [
   alzheimer,
@@ -15,7 +16,7 @@ export const patologias = [
   dor,
   miastenia,
   toxina,
-  { id: "em", nome: "Esclerose múltipla" },
+  esclerose,
 ];
 export const ativas = patologias.filter((p) => p.ativo);
 export const patologia = (id) => patologias.find((p) => p.id === id && p.ativo);

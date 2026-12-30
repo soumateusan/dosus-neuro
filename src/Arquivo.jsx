@@ -121,7 +121,7 @@ export function Arquivo({ versao, onAbrir, onRenovar, onNovo, atualId, patologia
                       <button onClick={() => onAbrir(p, r)} className="flex items-center gap-1 px-2 py-1 rounded-md bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-teal-400">
                         <FolderOpen size={13} /> Abrir
                       </button>
-                      <button onClick={() => onRenovar(p, r)} title="Renovação: copia história, prescrição e exames; zera MEEM, CDR e datas"
+                      <button onClick={() => onRenovar(p, r)} title="Renovação: copia história, prescrição e exames; zera escalas e datas"
                         className="flex items-center gap-1 px-2 py-1 rounded-md bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-teal-400">
                         <RefreshCw size={13} /> Renovar
                       </button>

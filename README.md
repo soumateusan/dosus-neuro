@@ -90,6 +90,18 @@ MEEM/CDR/datas) e backup/importação em `.json`. Pacientes da versão antiga (s
 - Faixas: distonias, do PCDT; espasticidade, das bulas de Botox e Dysport, para as quais o PCDT remete.
 - Os formulários da SESAB citam a Portaria nº 2/2017; o texto do modelo foi mantido.
 
+## Esclerose múltipla
+
+`src/esclerose/`: PCDT da Portaria Conjunta SAES/SECTICS nº 8/2024 (rastreio de tuberculose revisto em 2025) e fluxo da SESAB de 04/2026.
+
+- **Linhas de tratamento**: no início e na troca, confere forma clínica, atividade e falhas prévias para cada medicamento
+  (fingolimode, natalizumabe, cladribina e alentuzumabe). Na renovação não reaplica o critério de entrada.
+- **EDSS**: sugere o escore pelos sistemas funcionais e pela marcha; o médico confirma.
+- **Exames** e validades mudam com o medicamento e com o tipo de solicitação.
+- **Documentos próprios**: formulário de 3 páginas (ou relatório), escala EDSS e termo da teriflunomida em dois modelos,
+  por sexo e idade. O modelo da SESAB não cobre 55 anos exatos: o app usa o de "mais de 55".
+- Injetáveis 3 vezes por semana: 13 por mês (78 no semestre). Cladribina: comprimidos pela faixa de peso do PCDT.
+
 ## Configurar o Firebase (uma vez)
 
 1. Em <https://console.firebase.google.com> → **Adicionar projeto** → nome `dosus-neuro` (Google Analytics pode ficar desligado).
