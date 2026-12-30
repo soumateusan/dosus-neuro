@@ -44,8 +44,10 @@ export function textoReceita(pac, d, der, med, apresentacoes) {
     const meses = it.meses.filter((q) => q > 0).length;
     const total = it.meses.reduce((a, b) => a + (Number(b) || 0), 0);
     const q1 = it.meses.find((q) => q > 0) || 0;
+    /* porAplicacao = uso em sessões (toxina botulínica), não mensal */
     /* entorpecentes (Notificação A): a receita cobre no máximo 30 dias */
     const qtd = ap.receita30 ? `${qtdTexto(it.ap, q1)} (para 30 dias)`
+      : ap.porAplicacao ? `${qtdTexto(it.ap, q1)} por aplicação${meses > 1 ? ` (${meses} aplicações no semestre)` : ""}`
       : meses > 1 && it.meses.filter((q) => q > 0).every((q) => q === q1)
       ? `${qtdTexto(it.ap, q1)} por mês (${meses} meses)`
       : `${qtdTexto(it.ap, total)}`;

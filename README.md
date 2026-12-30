@@ -79,6 +79,17 @@ MEEM/CDR/datas) e backup/importação em `.json`. Pacientes da versão antiga (s
 
 **Perfil do médico:** nome, CRM, CNS, CNES e estabelecimento — preenchido uma vez, usado em todos os documentos.
 
+## Distonias e espasticidade (toxina botulínica)
+
+`src/toxina/`: um módulo com dois quadros (`d.quadro`), cada um com PCDT, formulário e termo próprios.
+
+- **Distonias e espasmo hemifacial** (Portaria Conjunta nº 1/2017): formulário ou relatório; videolaringoscopia na forma laríngea.
+- **Espasticidade** (Portaria Conjunta nº 5/2022): relatório obrigatório, cópia do CNS, Ashworth 1 a 3 e reabilitação.
+- **Plano de aplicação**: músculos com faixa de dose por apresentação (100 U ou 500 U, não intercambiáveis), lado, pontos,
+  total, frascos por sessão, sobra e dose máxima. Vai para a prescrição e para os meses do LME (1º e 4º, 1º e 5º ou só o 1º).
+- Faixas: distonias, do PCDT; espasticidade, das bulas de Botox e Dysport, para as quais o PCDT remete.
+- Os formulários da SESAB citam a Portaria nº 2/2017; o texto do modelo foi mantido.
+
 ## Configurar o Firebase (uma vez)
 
 1. Em <https://console.firebase.google.com> → **Adicionar projeto** → nome `dosus-neuro` (Google Analytics pode ficar desligado).

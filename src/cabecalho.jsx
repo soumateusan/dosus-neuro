@@ -9,6 +9,13 @@ const LINHAS = {
     "Diretoria de Assistência Farmacêutica – DASF",
     "Coordenação de Assistência Farmacêutica na Atenção Especializada - COAFE",
   ],
+  /* documentos de distonias (04/2026): sem siglas e com a diretoria em negrito */
+  simples: [
+    "Secretaria da Saúde do Estado da Bahia",
+    "Superintendência de Assistência Farmacêutica, Ciência e Tecnologias em Saúde",
+    <b key="d">Diretoria de Assistência Farmacêutica</b>,
+    "Coordenação de Assistência Farmacêutica na Atenção Especializada",
+  ],
   atual: [
     "Secretaria da Saúde do Estado da Bahia (SESAB)",
     "Superintendência de Assistência Farmacêutica, Ciência e Tecnologias em Saúde (SAFTEC)",
@@ -23,7 +30,7 @@ export function CabecalhoSESAB({ variante = "classico" }) {
       <img src={brasao} alt="" className="w-[64px] h-[66px] object-contain ml-8" />
       <div className="text-[10.5px] leading-[1.25]">
         <div className="font-bold text-[12px]">GOVERNO DO ESTADO DA BAHIA</div>
-        {LINHAS[variante].map((l) => <div key={l}>{l}</div>)}
+        {LINHAS[variante].map((l, i) => <div key={i}>{l}</div>)}
       </div>
     </div>
   );
